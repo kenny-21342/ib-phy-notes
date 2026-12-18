@@ -28,6 +28,7 @@
 \newcolumntype{M}[1]{>{\centering\arraybackslash\(}p{#1}<{\)}}  % math-mode paragraph column for longtable (\( expands to $, but keeps VS Code highlighting sane)
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}     % ragged-right paragraph column for longtable
 \usepackage{babel}
+\usepackage{fontspec}
 \hbadness=10000
 \definecolor{wave_dark}{RGB}{35, 110, 190}
 \definecolor{wave_med}{RGB}{95, 155, 220}
@@ -195,7 +196,7 @@ Verbal expression:
 \[\text{Measurement}=(\text{best estimate}\pm \text{magnitudinal uncertainty})\]
 Mathematical expression:
 \[x=(x_\text{avg} \pm \Delta x)\]
-where $\Delta x$ is instrumental uncertainty. \\
+where $\Delta x$ is instrumental  \\
 This formula gives the range of measurements within which the true value is expected to lie.\\
 Finding the value of uncertainty:
 \begin{itemize}
@@ -285,9 +286,8 @@ Include error bars in the graph. Example of Hooke's Law applied with uncertainti
 \end{axis}
 \end{tikzpicture}
 \end{center}
-Worst acceptable line / error line (flattest: straight line passing through the highest point in first error bar and the lowest point in the last error bar; steepest: straight line passing through the lowest point in first error bar and the highest point in the last error bar)\\
-Gradient (including uncertainties): $m\pm\dfrac{|m_1-m_2|}{2}$\\
-Intercept (including uncertainties): $c\pm\dfrac{|c_1-c_2|}{2}$
+Worst acceptable line / error line (flattest: straight line passing through the highest point in first error bar and the lowest point in the last error bar; steepest: straight line passing through the lowest point in first error bar and the highest point in the last error bar)\\\\
+Gradient (including uncertainties): $m\pm\dfrac{|m_1-m_2|}{2}$; Intercept (including uncertainties): $c\pm\dfrac{|c_1-c_2|}{2}$
 \subsection{Linearization of graph}
 \begin{itemize}
 	\item Non-logarithmic approach: transform the relationship into linear relationship via changing the x-axis being graphed against (e.g. $y\propto x^2$) This is learnt in Additional Mathematics, so it should be a revisit.
@@ -451,7 +451,7 @@ then
 \subsection{Projectile motion}
 Types of projectiles:
 \begin{itemize}
-\item Up and down
+\item Up and down ({\fontspec{DengXian} 抛上去扔下来})
 \item At an angle to horizontal
 \item Horizontal
 \end{itemize}
@@ -838,7 +838,7 @@ motion.
 \subsection{Work}
 Work done by a constant force for motion in straight line:
 \[W=Fs\cos\theta=F\times d\]
-The distance travelled by the body is s. \\The force makes an angle $\theta$ with the displacement. \\Definition: The work done by a force is the product of the force in the direction of the displacement times the distance travelled.
+The distance travelled by the body is s. \\The force makes an angle $\theta$ with the displacement. \\Definition: The work done by a force is the product of the force in the direction of the displacement times the distance travelled. Work is done on a body when a force moves the body in the direction of the force; energy is then transferred from on body to another.
 \begin{center}
   \begin{tikzpicture}[
     force/.style={-{Latex[length=3mm]}, very thick},
@@ -863,26 +863,40 @@ The distance travelled by the body is s. \\The force makes an angle $\theta$ wit
   \end{tikzpicture}
 \end{center}
 (向量点积：想起我了没? 晚了！怒气冲天ing)\\
-Value could be negative. Unit is J / N$\cdot$m.\\\\
-Work done by varying force: Area under a curve / integral\\\\
-Work done in circular motion: work done by centripetal force is 0. (the path followed instantaneously and the direction of the force forms an angle of 90 degrees, and $\cos 90^\circ=0$)
-\[Fs=\dfrac{1}{2}mv^2-\dfrac{1}{2}mu^2\]
-where $Fs$ is the work done by the particle.
-\[E_k=\dfrac{1}{2}mv^2\]
-\[\text{Work-kinetic energy relation: }W_\text{net}=\Delta E_k\]
-The work done has resulted in a transfer of energy that has changed the kinetic energy of the particle.\\\\
-Work done by gravity: 0 if the displacement is horizontal. ($W=mgs\cos 90^\circ=0$)\\
-In other words: When a body is displaced such that its final position is at the same vertical height as the original position, the work done by the weight is zero.
-\[\text{Work done by weight}=E_\text{p}=mg\Delta h\]
-(Definition of gravitational potential energy: the work done by the moving force in placing a body a height $h$ above the surface of the earth)\\
-This implies that a body on the surface has zero potential energy.\\
-This formula is approximate and may only be used if the height h is very small compared to the radius of the earth.\\
-Positive if object is lowered, negative if object raised.\\\\
-The work to extend a spring from its natural length by an amount x is
-\[W=\text{Elastic potential energy, } E_H=\dfrac{1}{2}kx^2=\dfrac{1}{2}k(x_2^2-x_1^2) \text{ (if two values are present)}\]
-where $x$ is the extension and $k$ is the spring constant.
+Value could be negative. Unit is J / N$\cdot$m.\\
+Work done:
+\begin{itemize}
+  \item varying force: Area under a curve (on a $F-s$ graph)/ integral.
+  \item circular motion: work done by centripetal force is 0. (the path followed instantaneously and the direction of the force forms an angle of 90 degrees, and $\cos 90^\circ=0$; when the force is perpendicular to the motion, no work is done.)
+  \item   by gas: $W=PA\Delta s=P\Delta V$
+  \item by friction: $W_f=f\times d$, where $d$ is distance! (Opposes motion every moment)
+\end{itemize}
+Mechanical Energy:
+\begin{itemize}
+  \item Kinetic Energy, $E_k$
+  \begin{itemize}
+    \item The work done has resulted in a transfer of energy that has changed the kinetic energy of the particle.
+    \item $\text{Work-kinetic energy relation: }W_\text{net}=\Delta E_k$
+    \item $E_k=\dfrac{1}{2}mv^2$
+    \item For constant force: \[Fs=\dfrac{1}{2}mv^2-\dfrac{1}{2}mu^2\] where $Fs$ is the work done by the particle.
+  \end{itemize}
+  \item Gravitational Potential Energy
+  \begin{itemize}
+    \item Work done by weight: $E_\text{p}=mg\Delta h$
+    \item Definition of gravitational potential energy: the work done by the moving force in placing a body a height $h$ above the surface of the earth
+    \item Note: This implies that a body on the surface has zero potential energy. This formula is approximate and may only be used if the height h is very small compared to the radius of the earth.
+    \item Positive if object is lowered, negative if object raised.
+    \item Work done by weight is zero if displacement is horizontal.
+  \end{itemize}
+  \item Elastic Potential Energy, $E_p$
+  \begin{itemize}
+    \item The work to extend a spring from its natural length by an amount $x$ is
+\[W=\text{Elastic potential energy, } E_H=\dfrac{1}{2}kx^2=\dfrac{1}{2}k(x_2^2-x_1^2) \text{ (if two values are present)}\] where $x$ is the extension and $k$ is the spring constant.
+  \end{itemize}
+\end{itemize}
 \subsection{Conservation of energy}
-Law of conservation of total mechanical energy, $E_T=E_k+E_p(+E_H)=\dfrac{1}{2}mv^2+mg\Delta h\left(+\dfrac{1}{2}kx^2\right)$ only happens when friction and resistance forces are absent and no other forces act on the system from outside the system. In other words, this only happens in an isolated system.\\
+Law of conservation of total mechanical energy:
+\[E_T=E_k+E_p(+E_H)=\dfrac{1}{2}mv^2+mg\Delta h\left(+\dfrac{1}{2}kx^2\right)\] only happens when friction and resistance forces are absent and no other forces act on the system from outside the system. \\In other words, this only happens in an isolated system.\\\\
 If there are interactions between the system and its surroundings, the total mechanical energy may change. These interactions mainly involve work done $W_\text{ext}$ by the surroundings and/or the transfer of thermal energy (heat), $Q$, to or from the surroundings. In this case:
 \[\Delta E_T=W_\text{ext} + Q\]
 \subsection{Power and efficiency}
@@ -892,6 +906,8 @@ where $F$ is a constant force acting on the body and $v$ is the instantaneous sp
 \[\text{Average power developed}=\overline{F}\times\dfrac{v+u}{2}\]
 Efficiency:
 \[\eta=\dfrac{\text{Useful energy / power out}}{\text{Actual power / energy in}}\]
+Energy density: amount of energy that can be transferred from unit volume per unit time,
+\[\text{Energy density}=\dfrac{\text{total energy}}{\text{volume}}\]
 \subsection{Energy transfers}
 The law of conservation of energy states that energy cannot be created or destroyed: it can only be transferred from one form to another.
 \section{Linear momentum}
@@ -1027,7 +1043,9 @@ Key idea:
 \[\sum p_{y_\text{before}}=\sum p_{y_\text{after}}\]
 \section{Rigid body mechanics}
 \subsection{Kinematics of rotational motion}
-Use radians at all times!\\
+Use radians at all times! \\
+Rotational motion refers to the movement about an axis within the body. \\
+Rigid body definition: the shape of the object can't be deformed under the action of   force.  \\
 Consider a particle that rotates around a circle about an axis through the center. The angular position $\theta$ of
 the particle is determined by an angle (defined relative to some arbitrary reference line).\\
 The angular displacement is the change in angular position by sweeping an angle of $\Delta\theta$.\\
@@ -1044,21 +1062,21 @@ Correspondence between linear and angular quantities:
   \renewcommand{\arraystretch}{1.6}
   \begin{tabularx}{\textwidth}{@{}|Y |Y |@{}}
     \toprule
-    Linear quantity & Angular quantity \\
+    \textbf{Linear quantity} & \textbf{Angular quantity} \\
     \midrule
     Position $s$ & Angle $\theta$ \\\hline
     Linear velocity $v$ & Angular velocity $\omega$ \\\hline
     Acceleration $a$ & Angular acceleration $\alpha$ \\\hline
-    $\Delta s=ut+\dfrac{1}{2}at^2$ & $\Delta \theta=\omega_1t+\dfrac{1}{2}\alpha t^2$\\\hline
-    $\Delta s=\dfrac{u+v}{2}t$ & $\Delta \theta=\dfrac{\omega_1+\omega_2}{2}t$\\\hline
-    $v=u+at$ & $\omega=\omega_1+\alpha t$\\\hline
-    $v^2=u^2+2a\Delta s$ & $\omega^2=\omega_1^2+2\alpha\Delta\theta$\\
+    $\Delta s=ut+\dfrac{1}{2}at^2$ & $\Delta \theta=\omega_i t+\dfrac{1}{2}\alpha t^2$\\\hline
+    $\Delta s=\dfrac{u+v}{2}t$ & $\Delta \theta=\dfrac{\omega_i+\omega_f}{2}t$\\\hline
+    $v=u+at$ & $\omega_f=\omega_i+\alpha t$\\\hline
+    $v^2=u^2+2a\Delta s$ & $\omega_f^2=\omega_i^2+2\alpha\Delta\theta$\\
     \bottomrule
   \end{tabularx}
 \end{center}
 Equations relating linear and angular quantities:
 \[v=\omega r;\ a=\alpha r\]
-Note that this linear acceleration is the rate of change of speed and is not the centripetal acceleration of circular motion.
+Note that this linear acceleration is the rate of change of speed and is not the centripetal acceleration of circular motion. (Tangential acceleration; centripetal acceleration $a_c=\dfrac{v^2}{r}=r\omega^2$) 
 \subsection{Rotational equilibrium and Newton's second law}
 Torque has to do with the ability of a force to produce rotation.\\
 Defined as the product of the force times the perpendicular distance between the line of action of the force and the axis:
@@ -1066,20 +1084,22 @@ Defined as the product of the force times the perpendicular distance between the
 where $\theta$ is angle between the force and the vector from the axis to the point where the force is applied.\\
 Notice that if the force is directed through the axis, the torque is zero. The force cannot produce a rotation in this case.\\\\
 Translational equilibrium: net force of the body is zero. The center of mass of the body remains at rest or moves in a straight line at constant speed.\\
-Rotational equilibrium: net torque of the body is zero.\\
+Rotational equilibrium:  The object will rotate at constant angular velocity if net torque ($\tau_\text{res}$) of the body is zero. $\sum\tau_\text{CW}=\sum \tau_\text{CCW}$ \\\\
+Conditions for equilibrium: no acceleration in both linear and rotational motion; $F_\text{res}$ and $\tau_\text{res}=0$ in any direction / about any point. 
 Solve equilibrium problems:
 \begin{enumerate}
   \item Satisfying translational equilibrium: forces acting downward must equal to the normal force.
   \item Torque for counterclockwise and clockwise direction are equal to each other. 
   \item You may take torques about any axis, not just the actual axis of rotation.
 \end{enumerate}
-Moment of inertia:
-\[I=\sum m_ir_i^2\]
-where $m_i$ are the mass of the "bits" that constitutes the body, and $r_i$ are the distance between the bits and the axis (free to rotate about for this rigid body)\\
+\[\tau=Fr=ma_t r=\boxed{mr^2}\alpha=\alpha\sum (m_i r_i^2)=I\alpha\]
+This formula is the rotational motion's equivalent of Newton's 2nd law $F=ma$.\\
+Moment of inertia: resistance to the change of rotational motion, $I=\sum m_ir_i^2$, where $m_i$ are the mass of the "bits" that constitutes the body, and $r_i$ are the distance between the bits and the axis (free to rotate about for this rigid body).\\
 The moment of inertia depends on the axis we choose. The same body will have different moments of inertia for different axes of rotation.
 \[\text{The moment of inertia in rotational motion}\Leftrightarrow\text{Mass in linear motion}\]
 \[\text{Torque in rotational motion}\Leftrightarrow\text{Force in linear motion}\]
-Some special cases:
+Special cases:
+\renewcommand{\arraystretch}{2.0}
 \begin{center}
   \begin{tabular}{|c|c|}\hline
     Shape & Formula of moment of inertia \\\hline
@@ -1089,25 +1109,31 @@ Some special cases:
     Rod & $I=\dfrac{1}{12}ML^2$ \\\hline 
   \end{tabular}
 \end{center}
-$^*:$ $M=\displaystyle \sum m_i$, the total mass; $R$, radius; $L$, the length (of the rod)\\\\
+$^*:$ $M=\displaystyle \sum m_i$, the total mass; $R$, radius; $L$, the length (of the rod)\\
+How to solve rotation problems: 
+\begin{enumerate}
+  \item Calculate the torque: $\tau=Fr$
+  \item Calculate moment of inertia $I=\sum MR^2$
+  \item Calculate angular acceleration $\tau=Fr=I\alpha$
+  \item Using rotaional equations to solve the problem.
+ \end{enumerate}
 The kinetic energy of rotational motion:
 \[E_k=\sum \dfrac{1}{2}m_iv_i^2=\dfrac{1}{2}\left(\sum m_ir_i^2\right)\omega^2=\dfrac{1}{2}I\omega^2\]
 \subsubsection*{Rolling (without slipping)}
 \begin{itemize}
-  \item Rotates about its axis: All points on the wheel have the same angular velocity and linear speed.
+  \item Rotates about its axis: All points on the wheel have the same angular velocity and linear speed. In the case of rolling without slipping, $u=\dfrac{2\pi R}{T}=\omega R$, where $R$ is the distance from the center of mass to the point of contact with the ground. At the point of contact with the ground, net velocity $v_\text{net}=0$. $a=\dfrac{\Delta u}{\Delta t}=\dfrac{\Delta \omega R}{t}=\alpha R$    
   \item Sliding with velocity $u$ along a horizontal floor: every point on the wheel has a velocity $u$.
   \item Rotates as it moves forward: Every point on the circumference of the wheel now has two motions. The top point has linear velocity of $v=u+\omega R$ and the bottom point has linear velocity of $v=u-\omega R$ (point of contact has zero velocity).
 \end{itemize}
-In the case of rolling without slipping, $u=\dfrac{2\pi R}{T}=\omega R$, where $R$ is the distance from the center of mass to the point of contact with the ground.
-\\If the force is applied
+If the force is applied
 \begin{itemize}
   \item through the center of mass, the ball will slide but will not rotate (there is no torque to cause rotation)
   \item anywhere else, it will cause sliding as well as rotation.
 \end{itemize}
-Kinetic energy of a body that rolls without slipping:
+Kinetic energy of a body that \textbf{rolls without slipping:}
 \[E_k=\underbrace{\left(E_{k_1}=\dfrac{1}{2}Mv^2\right)}_\text{translational motion of the center of mass}+\underbrace{\left(E_{k_2}=\dfrac{1}{2}I\omega^2\right)}_\text{rotational motion}\]
 where $v$ is the speed of the center of mass.\\
-Total mechanical energy:
+Total mechanical energy (with $E_p$ / at a height of $h$):
 \[E_T=\underbrace{\dfrac{1}{2}I\omega^2}_\text{$E_k$ of rotational motion}+\underbrace{\dfrac{1}{2}Mv^2}_\text{$E_k$ of translational motion}+\underbrace{Mgh}_\text{$E_p$ of the body}\]
 In the absence of resistance forces the total energy is conserved.\\
 In the case of rolling without slipping, $v=\omega R$, $a=\alpha R$.\\\\
@@ -1150,25 +1176,25 @@ Linear acceleration of an object rolling without slipping down an inclined plane
       node[pos=0.45, right=4pt] {$mg\cos\theta$};
   \end{tikzpicture}
 \end{center}
-For sphere, $a=\dfrac{5}{7}g\sin\theta$. For other objects, follow the formula $a=\dfrac{g\sin\theta}{1+\dfrac{I}{MR^2}}$.\\
-For sphere, $v^2=\dfrac{10}{7}gh$. For other objects, $v^2=2as=\dfrac{2gh}{1+\dfrac{I}{MR^2}}$.
+Universal formula for all objects:  $a=\dfrac{g\sin\theta}{1+\dfrac{I}{MR^2}}$
+, $v^2=2as=\dfrac{2gh}{1+\dfrac{I}{MR^2}}$.
 \subsubsection*{Work and power}
-
 \[W=F\Delta s=FR\Delta \theta=\tau \Delta \theta\]
-(A constant force $F$ is applied on a rigid body for $\Delta t$ and moved the body by a distance of $\Delta s$ and an angle of $\Delta \theta$)\\
+(A constant force $F$ is applied on a rigid body for $\Delta t$ and moved the body by a distance of $\Delta s$ and an angle of $\Delta \theta$. Need to apply $\cos \theta / \sin\theta$ if force applied is not perpendicular)\\
 \[P=\dfrac{W}{\Delta t}=\dfrac{\tau \Delta \theta}{\Delta t}=\tau \omega\]
 \subsection{Angular momentum}
-(A vector) It is defined as
-\[L=I\omega \Rightarrow \tau_\text{net}=\dfrac{\Delta L}{\Delta t}\]
-Conservation of angular momentum: When the net torque on a system is zero, the angular momentum is conserved; that is, it stays constant.\\
+(A vector. ) It is defined as
+\[L=I\omega \Rightarrow \tau_\text{net}=\dfrac{\Delta I\omega}{\Delta t}=\dfrac{\Delta L}{\Delta t}\]
+The change in angular momentum is the angular impulse applied.\\
+\textbf{Conservation of angular momentum:} When the net torque on a system is zero, the angular momentum is conserved; that is, it stays constant. \\
 \[J=\Delta L=\tau_\text{net}\Delta t\]
-\[E_k=\dfrac{L^2}{2I}\]
+\[E_k=\dfrac{1}{2}I\omega^2=\dfrac{L^2}{2I}\]
 \section{Relativity}
 可以这么说：一切都是相对的，没有一个东西是绝对地“在动”，也没有一个东西是绝对的静止。
 \subsection{Reference frames and Lorentz transformations}
 A reference frame is a set of coordinate axes and a set of clocks at every point in space. If this set is not accelerating, the frame is called an inertial reference frame.
 \begin{center}
-  \begin{tikzpicture}[line cap=round, line join=round]
+  \begin{tikzpicture}[line cap=round, line join=round, scale=0.7]
 
 \def\R{0.75} % clock radius
 
@@ -1385,14 +1411,18 @@ Intermolecular potential energy & Large negative (deep potential well); & Negati
 Formula for calculating density: $\rho=\dfrac{m}{V}$. \\
 Temperature (in kelvin) is proportional to the average random kinetic energy of the molecules.
 \[\overline{E}_K=\dfrac{3}{2}k_BT\]
-where $k_B=1.38\times 10^{-23}\ \text{J\,K}^{-1}$, the Boltzmann constant. This direct proportionality between temperature and the average random kinetic energy is only true for the absolute or kelvin temperature scale.\\
+where $k_B=1.38\times 10^{-23}\ \text{J\,K}^{-1}$, the Boltzmann constant. This direct proportionality between temperature and the average random kinetic energy is only true for the absolute or kelvin temperature scale.\\\\
+Conversion formula for Kelvin / Celcius:
 \[T\text{ (in K) }=T\text{ (in $^\circ C$) }+273\]
-Thermal energy is the energy that gets transferred from one body to another as a result of a temperature difference.
+Brownian motion: random motion of particles suspended in a fluid resulted from their collision with the fast-moving atoms or molecules in the gas or liquid.\\\\
+Thermal energy:  energy that gets transferred from one body to another as a result of a temperature difference.
 When two bodies are in contact and have different temperatures, there will be a transfer of thermal energy from the hotter to the colder body.
 \\\\
-Internal energy of a substance is defined as the total random kinetic energy of the particles of a substance, plus the total intermolecular potential energy of the particles. The internal energy of a system can change as a result of thermal energy added or taken out but also as a result of work performed. 
+Internal energy: the total random kinetic energy of the particles of a substance, plus the total intermolecular potential energy of the particles. The internal energy of a system can change as a result of thermal energy added or taken out but also as a result of work performed. $U=E_k+E_p$ 
 \\\\
-We need to do work to increase the separation of the particles in a solid. This work goes into intermolecular potential energy, $E_p$. The average separation of the molecules corresponds to the minimum of the curve, about 1.2 nm for this graph. For separations larger than 1.2 nm the forces between molecules are attractive. For smaller separations, the forces are repulsive, indicating that the molecules cannot get that close to each other. For gas, the potential energy is 0.
+We need to do work to increase the separation of the particles in a solid. This work goes into intermolecular potential energy, $E_p$. The average separation of the molecules corresponds to the minimum of the curve, about 1.2 nm for this graph. \\
+For separations larger than 1.2 nm the forces between molecules are attractive. $E_p<0$\\For smaller separations, the forces are repulsive. $E_p>0$ \\
+For gas, the potential energy is 0.
 \begin{center}
   \begin{tikzpicture}
 \begin{axis}[
@@ -1426,9 +1456,10 @@ We need to do work to increase the separation of the particles in a solid. This 
 \end{tikzpicture}
 \end{center}
 \subsection{Specific heat capacity and change of phase}
-Specific heat capacity: the energy required to increase the temperature of a unit mass of the body by one kelvin.
+Specific heat capacity比热容: the energy required to increase the temperature of a unit mass of the body by one kelvin.
 \[Q=mc\Delta t\]
-where $Q$ is the amount of heat needed, $m$ is the mass, $\Delta t$ is the change in temperature.\\\\
+where $Q$ is the amount of heat needed, $m$ is the mass, $\Delta t$ is the change in temperature.
+\\(Alternatively get $\dfrac{E}{\Delta t}=P=mc\left(\dfrac{\Delta \theta}{\Delta t}\right)$)\\
 Changes of phases:
 \begin{itemize}
   \item melting: when a solid changes to a liquid (thermal energy is transferred to the solid)
@@ -1437,12 +1468,11 @@ Changes of phases:
   \item condensation: when a vapour changes into a liquid (thermal energy is transferred away from the vapour).
   \item evaporation: vaporisation taking place at the surface of a liquid at any temperature (rate increases with higher surface area and higher temperature)
 \end{itemize}
-Latent heat: The energy supplied or removed during a phase change (does not increase / decrease the temperature of the substance)\\
-Specific latent heat: the energy required to change the phase of 1 kg of a substance at constant temperature and pressure.
+\textbf{Latent heat:} The energy supplied or removed during a phase change (does not increase / decrease the temperature of the substance). Therefore kinetic energy doesn't change during phase change; potential energy increase due to increase intermolecular distance. Internal energy increases as a result.\\
+\textbf{Specific latent heat: 比潜热} the energy required to change the phase of 1 kg of a substance at constant temperature and pressure.
 \[Q=mL\]
 where $m$ is the mass, $Q$ is the energy applied, $L_F$ is the \textbf{specific latent heat of fusion} (for melting / freezing), $L_V$ is the \textbf{specific latent heat of vaporization} (for vaporization / condensation)\\
-Generally speaking, $L_V>L_F$.\\\\
-What happens during change in phase:
+Generally speaking, $L_V>L_F$. （Change of separation between molecules is much larger)\\What happens during change in phase:
 \begin{itemize}
   \item The thermal energy supplied increases the intermolecular potential energy, internal energy increases
   \item This work increases the separation of the molecules
@@ -1478,7 +1508,7 @@ where the constant $k$ is proportional to the area of the surface of the liquid.
 \begin{itemize}
   \item Conduction
   \begin{itemize}
-    \item The moving electrons collide with neighbouring molecules, transferring energy to them and so increasing their average kinetic energy.
+    \item The moving particles (electrons in metals) collide with neighbouring molecules, transferring energy to them and so increasing their average kinetic energy. Mainly occurs in solid.
 \begin{center}
 
 \begin{tikzpicture}[
@@ -1627,7 +1657,7 @@ where the constant $k$ is proportional to the area of the surface of the liquid.
 \end{tikzpicture}
 \end{center}
     \item Molecules on the hot side of the solid vibrate about their equilibrium positions, stretching the bonds with neighbouring molecules. This stretching forces the neighbours to also begin to vibrate, and so the average kinetic energy of the neighbours increases. Energy is again transferred.
-    \item \[\dfrac{\Delta Q}{\Delta t}=kA\dfrac{\Delta T}{\Delta x}\] where $k$ is the conductivity, $A$ is the cross-sectional area, $\Delta x$ is the width, $\Delta T$ is the temperature difference, $\Delta T=T_H-T_C$.
+    \item \[\dfrac{\Delta Q}{\Delta t}=-kA\dfrac{\Delta T}{\Delta x}\] where $k$ is the conductivity (determines whether the material is considered as conductors or insulators), $A$ is the cross-sectional area, $\Delta x$ is the width, $\Delta T$ is the temperature difference, $\Delta T=T_H-T_C$.
   \end{itemize}
   \item Convection
   \begin{itemize}
@@ -1641,10 +1671,10 @@ where the constant $k$ is proportional to the area of the surface of the liquid.
   \item Radiation
   \begin{itemize}
     \item Does not require a medium for the transfer of thermal energy -- can occur in vacuum
-    \item Radiate energy in forms of EM waves, radiation created by oscillating electric charges in the atoms of the body.
+    \item Radiate energy in forms of EM waves, radiation created by oscillating electric charges in the atoms of the body. Black objects are great emitter / absorber while white objects are great reflectors. 
     \item Stefan-Boltzmann Law: The power radiated by a black body is given by \[P=\sigma AT^4\] where $A$ is the surface area, $T$ is the absolute temperature of the surface, $\sigma$ is the Stefan-Boltzmann constant, $\sigma=5.67\times10^{-8}\ \text{W\,m}^{-2}\,\text{K}^{-4}$
-    \item The radiated intensity (power radiated per unit area of the body) is thus $\dfrac{P}{A}=\sigma T^4$
-    \item Strictly, this applies to a theoretical body called a black body. This is a perfect radiator as well as a perfect absorber. A black body at low temperature radiates very little, and since it absorbs all the radiation falling on it, it looks black. At high temperature it radiates a lot and looks very bright.
+    \item The radiated intensity from surface (power radiated per unit area of the body) is thus $\dfrac{P}{A}=\sigma T^4$
+    \item Strictly, this applies to a theoretical body called a black body, a perfect radiator as well as a perfect absorber. A black body is an idealized physical body that absorbs all incident EM radiation, regardless of $f$ / angle of incidence. At low temperature radiates very little, and since it absorbs all the radiation falling on it, it looks black. At high temperature it radiates a lot and looks very bright.
   \end{itemize}
 \end{itemize}
 \begin{center}
@@ -1698,22 +1728,23 @@ where the constant $k$ is proportional to the area of the surface of the liquid.
 \end{tikzpicture}\\
 \(^*:\) Spectral intensity: power emitted per unit area per unit wavelength
 \end{center}
-The area under the graph is the radiated intensity. With increasing temperature, the peak of the curve occurs at lower wavelengths and the height of the peak increases. The energy radiated is electromagnetic radiation and is distributed over an infinite range of wavelengths. The peak of the spectrum corresponds to a specific wavelength $\lambda_\text{max}$, called the peak wavelength.
-\\\\Wien's Law: \[\lambda_\text{max}T=2.90\times 10^{-3}\ \text{K\,m}\] This shows that the peak wavelength $\lambda_0$ depends on temperature.\\\\
+The area under the graph is the radiated intensity. With increasing temperature, the peak of the curve occurs at lower wavelengths and the height of the peak (intensity) increases. The energy radiated is electromagnetic radiation and is distributed over an infinite range of wavelengths. The peak of the spectrum corresponds to a specific wavelength $\lambda_\text{max}$, called the peak wavelength.
+\\\\Wien's Displacement Law describes this relationship quantitatively: \[\lambda_\text{max}T=2.90\times 10^{-3}\ \text{K\,m}\] This shows that the peak wavelength $\lambda_0$ depends on temperature.\\\\
 Apparent brightness (the power received per unit area of the detector):
-\[B=\dfrac{L}{4\pi d^2}=\dfrac{\sigma AT^4}{4\pi d^2}\] where $L$ is the luminosity of the star, $d$ is the distance from the star to the observer.\\
-Luminosity of a star is given by 
+\[B=\dfrac{L}{4\pi d^2}=\dfrac{\sigma AT^4}{4\pi d^2}\] where $L$ is the luminosity 光度 of the star, $d$ is the distance from the star to the observer.\\
+Luminosity of a star is defined as the total radiant energy emitted per unit time, it  is given by 
 \[L=\sigma AT^4\]
-where $A$ is the surface area of the star, $T$ is the temperature of the star.
+where $A$ is the surface area of the star, $T$ is the temperature of the star.\\\\
+Luminosity of the sun: $L_\odot=3.83\times10^{26}$ W.
 \section{The greenhouse effect}
 \subsection{Radiation from real bodies}
-Real bodies radiate according to the modified Stefan-Boltzmann law:
+Real bodies radiate according to the \textbf{modified} Stefan-Boltzmann law:
 \[P=e\sigma AT^4\]
-where $e$ is the emissivity of the body, a number between 0 and 1, the ratio of the power per unit area radiated by a body to the power per unit area radiated by a black body of the same temperature. A perfect black body has an emissivity of 1, while a perfect reflector has an emissivity of 0.\\
+where $e$ is the emissivity 辐射系数 of the body, a number between 0 and 1, the ratio of the power per unit area radiated by a body to the power per unit area radiated by a black body of the same temperature. A perfect black body has an emissivity of 1, while a perfect reflector has an emissivity of 0. Emissivity is equal to absorptivity for the same $\lambda$ and same $T$. Emissivity depends on the $\lambda$ of the radiation.. \\
 The power radiated per unit area is called (radiated) intensity, and is equal to $I=e\sigma T^4$.\\
-Albedo of the body is the ratio of the reflected intensity (or power) to the incident intensity (or power).
-\[\alpha=\dfrac{\text{total reflected power}}{\text{total incident power}}\]
-For a body that can only absorb or reflect, $e+\alpha=1$.\\
+Albedo 反射率  is the ratio of the reflected intensity (or power) to the incident intensity (or power).
+\[e=\dfrac{I_\text{real body}}{I_\text{black body}};\, \alpha=\dfrac{\text{total reflected power}}{\text{total incident power}}\]
+For a body that can only absorb or reflect, $e+\alpha=1$. Only for opaque material.\\
 If considering the temperature of the surrondings, $T_S$:
 \[P_\text{net}=e\sigma A(T^4-T_S^4)\]
 \[I_\text{net}=e\sigma (T^4-T_S^4)\]
@@ -1748,6 +1779,7 @@ The solar constant:
 It is the intensity of the solar radiation at the top of the earth's atmosphere.\\
 The intensity emitted by the sun is
 \[I=\dfrac{3.9\times 10^{26}\ \text{W}}{4\pi (7.0\times 10^8\ \text{m})^2}=6.3\times 10^7\ \text{W\,m}^{-2}\]
+The albedo of the Earth: $\alpha=0.3$
 \subsection{Energy balance of the earth}
 \begin{center}
   \begin{tikzpicture}
@@ -1960,9 +1992,7 @@ OR
 \section{The gas laws}
 \subsection{Moles, molar mass and the Avogadro constant}
 I assume we have some IG chemistry memory coming back?\\
-1 mole of any substance contains as many particles (atoms / molecules, depends) as atoms in 12 g of carbon-12.\\
-$1 \text{ mol} = 6.02 \times 10^{23} \text{ particles}$\\
-This is also known as the Avogadro constant, $N_A$.\\
+1 mole of any substance contains as many particles (atoms / molecules, depends) as atoms in 12 g of carbon-12. $1 \text{ mol} = 6.02 \times 10^{23} \text{ particles}$. This is also known as the Avogadro constant, $N_A$.\\
 $n=\dfrac{N}{N_A}$ if $n$ is the number of moles, $N$ is the number of particles.\\
 The molar mass of a substance is the mass (in grams) of 1 mole of that substance.\\
 $_Z^AX$ has approximately a molar mass of $A$ g/mol.\\
@@ -2002,7 +2032,7 @@ Pressure: the normal force applied per unit area. Commonly known as $P = \dfrac{
       \end{tikzpicture}
 \end{center}
 $1\ \text{atm}\approx 1.01\times 10^5\ \text{Pa}$\\\\
-Lydia 丝滑连招解释压强（哎呀hào sí huà yā）:
+Lydia 丝滑连招解释压强（哎呀hào sí huà ya）:
 \begin{center}
   \begin{tikzpicture}[scale=1.1]
     % Container wall (thin brown rectangle at bottom)
@@ -8309,9 +8339,9 @@ the nucleons in the nucleus. So, for large nuclei (roughly A > 20) any one nucle
 \end{center}
 \subsubsection*{Nuclear stability - the role of neutrons}
 \begin{center}
-\includegraphics[width=0.55\linewidth]{Screenshot 2026-07-11 at 09.20.36.png}
+\includegraphics[width=0.5\linewidth]{Screenshot 2026-07-11 at 09.20.36.png}
 \end{center}
-Notice that stable nuclei with small values of $Z$ have equal numbers of neutrons and protons. As $Z$ increases, stable nuclei have more neutrons than protons, both because the extra neutrons make the distance between protons larger (EM force acts on protons, and it is repulsive, acts on infinite range, increasing the tendency for the nucleus to break apart. The strong nuclear force does not help because for large enough nuclei the number of nearest neighbours of a given proton is the same and because of the short range of the force only these act on a given proton.) and because the neutrons contribute to binding.
+Notice that stable nuclei  with small values of $Z$ have equal numbers of neutrons and protons. As $Z$ increases, stable nuclei have more neutrons than protons, both because the extra neutrons make the distance between protons larger (EM force acts on protons, and it is repulsive, acts on infinite range, increasing the tendency for the nucleus to break apart. The strong nuclear force does not help because for large enough nuclei the number of nearest neighbours of a given proton is the same and because of the short range of the force only these act on a given proton.) and because the neutrons contribute to binding.
 \subsubsection*{Nuclear energy levels}
 The nucleus, like the atom, exists in discrete energy levels. The main evidence for the existence of nuclear energy levels comes from the fact that the energies of the alpha particles and gamma ray photons that are emitted by nuclei in alpha and gamma decays are discrete. This is to be contrasted with beta decays, in which the electron has a continuous range of energies.
 \subsubsection*{The neutrino}
@@ -8360,7 +8390,7 @@ where $N$ is the number of nucleons in the nucleus. \\
 For fission, the products will be at the left of the reactants on the energy binding curve, and thus $b_{\text{products}}>b_{\text{reactants}}$, so $Q>0$, indicating energy release. 
 Fission means heavy nuclei split into lighter nuclei with higher binding energy per nucleon. Fusion means light nuclei join to form heavier nuclei with higher binding energy per nucleon. 
 \begin{center}
-  \includegraphics[width=0.6\linewidth]{Screenshot 2026-07-11 at 10.09.30.png}
+  \includegraphics[width=0.5\linewidth]{Screenshot 2026-07-11 at 10.09.30.png}
 \end{center}
 \subsubsection*{Nuclear fission reactors}
 A nuclear reactor is a machine in which nuclear fission reactions take place, producing energy. The fuel of a nuclear reactor is typically uranium-235. Neutrons initiate the reaction. One possible fission reaction is:
